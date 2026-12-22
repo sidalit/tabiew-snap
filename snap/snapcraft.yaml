@@ -54,6 +54,11 @@ parts:
     source-tag: v$SNAPCRAFT_PROJECT_VERSION
     source-depth: 1
     rust-channel: stable
+    build-environment:
+      - on arm64:
+          # Fat LTO runs the 16 GB arm64 runners out of memory.
+          - CARGO_PROFILE_RELEASE_LTO: thin
+          - CARGO_PROFILE_RELEASE_CODEGEN_UNITS: '16'
     build-packages:
       - build-essential
       - libclang-dev
